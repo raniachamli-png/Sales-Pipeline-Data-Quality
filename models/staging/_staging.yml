@@ -1,0 +1,22 @@
+version: 2
+
+# Documentation des colonnes (descriptions uniquement).
+# >>> SALSABIL : ajoute tes tests ici avec `data_tests:` sous chaque colonne.
+models:
+  - name: stg_customers
+    description: "Vue de staging : données du seed customers, typées, SANS suppression de lignes."
+    columns:
+      - name: customer_id
+        description: "Identifiant du client (texte, ex. C001)."
+      - name: customer_name
+        description: "Nom complet du client (données fictives)."
+      - name: age
+        description: "Âge du client en années (entier)."
+      - name: city
+        description: "Ville du client."
+      - name: order_id
+        description: "Identifiant unique de la commande (ex. O1001)."
+      - name: order_date
+        description: "Date de la commande (type date, AAAA-MM-JJ)."
+      - name: amount
+        description: "Montant de la commande en MAD (décimal, 2 chiffres)."

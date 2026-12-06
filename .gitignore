@@ -1,0 +1,21 @@
+# Environnement virtuel Python
+.venv/
+
+# Fichiers générés par dbt
+target/
+dbt_packages/
+logs/
+
+# Base DuckDB locale (régénérée par dbt seed / dbt run)
+*.duckdb
+*.duckdb.wal
+
+# Divers
+__pycache__/
+.DS_Store
+
+# Configuration locale dbt
+profiles.yml
+
+# Configuration locale dbt
+profiles.yml

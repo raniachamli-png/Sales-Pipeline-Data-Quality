@@ -1,0 +1,26 @@
+version: 2
+
+# >>> SALSABIL : ajoute ici tes tests (unique, not_null, relationships...).
+models:
+  - name: dim_customers
+    description: "Table nettoyée : un client par ligne."
+    columns:
+      - name: customer_id
+        description: "Clé du client."
+      - name: customer_name
+        description: "Nom du client."
+      - name: age
+        description: "Âge (entier positif)."
+      - name: city
+        description: "Ville."
+  - name: fct_orders
+    description: "Table nettoyée : une commande par ligne."
+    columns:
+      - name: order_id
+        description: "Clé de la commande."
+      - name: customer_id
+        description: "Clé étrangère vers dim_customers.customer_id."
+      - name: order_date
+        description: "Date de la commande."
+      - name: amount
+        description: "Montant positif en MAD."

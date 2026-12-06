@@ -1,0 +1,40 @@
+# ---------------------------------------------------------------
+# dbt_project.yml : fichier de configuration principal du projet
+# ---------------------------------------------------------------
+name: 'sales_pipeline'
+version: '1.0.0'
+
+# Doit être IDENTIQUE au nom du profil dans profiles.yml
+profile: 'sales_pipeline'
+
+# Où dbt va chercher chaque type de fichier
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+# Dossiers générés automatiquement (ignorés par Git)
+clean-targets: ["target", "dbt_packages"]
+
+# Comment dbt crée les modèles (vue ou table) selon le dossier
+models:
+  sales_pipeline:
+    staging:
+      +materialized: view     # staging = simple vue SQL (léger)
+    marts:
+      +materialized: table    # données nettoyées = vraies tables
+
+# Configuration du seed customers.csv
+seeds:
+  sales_pipeline:
+    customers:
+      # Toutes les colonnes sont importées en TEXTE (données "brutes").
+      # Les conversions de types se font dans stg_customers.sql.
+      +column_types:
+        customer_id: varchar
+        customer_name: varchar
+        age: varchar
+        city: varchar
+        order_id: varchar
+        order_date: varchar
+        amount: varchar
