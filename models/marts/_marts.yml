@@ -1,12 +1,14 @@
 version: 2
 
-# >>> SALSABIL : ajoute ici tes tests (unique, not_null, relationships...).
 models:
   - name: dim_customers
     description: "Table nettoyée : un client par ligne."
     columns:
       - name: customer_id
         description: "Clé du client."
+        data_tests:
+          - unique
+          - not_null
       - name: customer_name
         description: "Nom du client."
       - name: age
@@ -18,8 +20,17 @@ models:
     columns:
       - name: order_id
         description: "Clé de la commande."
+        data_tests:
+          - unique
+          - not_null
       - name: customer_id
         description: "Clé étrangère vers dim_customers.customer_id."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
       - name: order_date
         description: "Date de la commande."
       - name: amount

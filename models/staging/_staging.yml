@@ -1,22 +1,39 @@
 version: 2
 
-# Documentation des colonnes (descriptions uniquement).
-# >>> SALSABIL : ajoute tes tests ici avec `data_tests:` sous chaque colonne.
+# Documentation des colonnes et tests de qualité (Data Testing).
 models:
   - name: stg_customers
     description: "Vue de staging : données du seed customers, typées, SANS suppression de lignes."
     columns:
       - name: customer_id
         description: "Identifiant du client (texte, ex. C001)."
+        data_tests:
+          - not_null
       - name: customer_name
         description: "Nom complet du client (données fictives)."
+        data_tests:
+          - not_null
       - name: age
         description: "Âge du client en années (entier)."
+        data_tests:
+          - not_null
       - name: city
-        description: "Ville du client."
+        description: "Ville du client (liste autorisée : 7 villes marocaines)."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Agadir', 'Casablanca', 'Fès', 'Marrakech', 'Rabat', 'Tanger', 'Tétouan']
       - name: order_id
         description: "Identifiant unique de la commande (ex. O1001)."
+        data_tests:
+          - unique
+          - not_null
       - name: order_date
         description: "Date de la commande (type date, AAAA-MM-JJ)."
+        data_tests:
+          - not_null
       - name: amount
         description: "Montant de la commande en MAD (décimal, 2 chiffres)."
+        data_tests:
+          - not_null
