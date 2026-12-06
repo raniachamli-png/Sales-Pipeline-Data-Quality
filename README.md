@@ -22,9 +22,4 @@ python scripts/inspect_db.py   # affiche le contenu de la base
 | Fichier | Pour qui | Contenu |
 |---|---|---|
 | `HANDOFF_RANIA_TO_SALSABIL.md` | Salsabil | Tout pour reprendre le projet et ajouter les tests |
-| `RANIA_DOCUMENTATION.md` | Rania | Explications simples + commandes de démonstration |
-| `SCRIPT_ORAL_RANIA.md` | Rania | Discours oral slides 1 à 5 (6 min 30) |
-| `QUESTIONS_RANIA.md` | Rania | Questions possibles du professeur + réponses |
 | `docs/DATASET.md` | Toutes | Dictionnaire des données et règles de qualité |
-| `RAPPORT_VERIFICATION.md` | Toutes | Ce qui a réellement été exécuté et vérifié |
-| `presentation/Rania_Presentation.pptx` | Rania | Diapositives 1 à 5 |
