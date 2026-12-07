@@ -1,5 +1,5 @@
 customer_id,customer_name,age,city,order_id,order_date,amount
-C011,Lina Fassi,19,Fès,O1001,2025-01-20,326.35
+C011,Lina Fassi,-5,Fès,O1001,2025-01-20,326.35
 C012,Karim Skalli,58,Tétouan,O1002,2025-02-21,496.37
 C012,Karim Skalli,58,Tétouan,O1003,2025-03-18,114.37
 C004,Omar Chraibi,45,Casablanca,O1004,2025-04-08,92.82
