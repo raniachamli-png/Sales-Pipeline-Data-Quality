@@ -14,8 +14,4 @@ logs/
 __pycache__/
 .DS_Store
 
-# Configuration locale dbt
-profiles.yml
 
-# Configuration locale dbt
-profiles.yml
