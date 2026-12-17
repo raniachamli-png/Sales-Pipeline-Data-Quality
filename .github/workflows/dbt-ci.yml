@@ -1,22 +1,18 @@
-name: dbt CI + Monitoring
+
+name: dbt CI
 
 on:
   push:
     branches:
       - main
-      - chaymae
+      - scenario-fail2
   pull_request:
     branches:
       - main
 
-permissions:
-  contents: read
-
 jobs:
   dbt-build:
     runs-on: ubuntu-latest
-    env:
-      DATABASE_URL: ${{ secrets.DATABASE_URL }}
 
     steps:
       - name: Checkout repository
@@ -35,13 +31,7 @@ jobs:
       - name: Check dbt connection
         run: dbt debug --profiles-dir .
 
-      - name: Record build start time
-        id: build_start
-        run: echo "started_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
-
-      # continue-on-error lets the monitoring step upload run_results.json on FAIL.
-      # The final step below restores the real CI failure status.
-      - name: Build models and run data tests
+      - name: Build models and run tests
         id: dbt_build
         continue-on-error: true
         run: dbt build --profiles-dir .
@@ -50,30 +40,23 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: dbt-artifacts-${{ github.run_id }}-${{ github.run_attempt }}
+          name: dbt-artifacts-${{ github.run_id }}
           path: |
             target/run_results.json
             target/manifest.json
           if-no-files-found: warn
-          retention-days: 14
 
-      - name: Save monitoring metrics to PostgreSQL
-        if: always() && env.DATABASE_URL != ''
-        continue-on-error: true
+      - name: Save monitoring metrics to Neon
+        if: always()
         env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
           DBT_BUILD_OUTCOME: ${{ steps.dbt_build.outcome }}
-          PIPELINE_STARTED_AT: ${{ steps.build_start.outputs.started_at }}
         run: python scripts/monitoring.py
 
-      - name: Explain missing monitoring configuration
-        if: always() && env.DATABASE_URL == ''
-        run: echo "::warning::Add DATABASE_URL to GitHub repository Actions secrets to enable Grafana monitoring."
-
-      - name: Preserve dbt CI result
+      - name: Set final workflow status
         if: always()
         run: |
           if [ "${{ steps.dbt_build.outcome }}" != "success" ]; then
-            echo "dbt build did not succeed: ${{ steps.dbt_build.outcome }}"
+            echo "dbt build failed"
             exit 1
           fi
-          echo "dbt build succeeded."
