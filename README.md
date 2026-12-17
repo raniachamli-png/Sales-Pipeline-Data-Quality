@@ -23,3 +23,8 @@ python scripts/inspect_db.py   # affiche le contenu de la base
 |---|---|---|
 | `HANDOFF_RANIA_TO_SALSABIL.md` | Salsabil | Tout pour reprendre le projet et ajouter les tests |
 | `docs/DATASET.md` | Toutes | Dictionnaire des données et règles de qualité |
+
+
+## Grafana Monitoring Extension
+
+See [`docs/GRAFANA_SETUP.md`](docs/GRAFANA_SETUP.md) for the complete setup. It explains Neon PostgreSQL, GitHub Actions secret `DATABASE_URL`, the monitoring script, Grafana data source, dashboard import, and PASS/FAIL verification.
