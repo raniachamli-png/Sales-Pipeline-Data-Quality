@@ -5,7 +5,7 @@ on:
   push:
     branches:
       - main
-      - chaymae
+      - scenario-fail
   pull_request:
     branches:
       - main
@@ -32,4 +32,31 @@ jobs:
         run: dbt debug --profiles-dir .
 
       - name: Build models and run tests
+        id: dbt_build
+        continue-on-error: true
         run: dbt build --profiles-dir .
+
+      - name: Upload dbt artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dbt-artifacts-${{ github.run_id }}
+          path: |
+            target/run_results.json
+            target/manifest.json
+          if-no-files-found: warn
+
+      - name: Save monitoring metrics to Neon
+        if: always()
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DBT_BUILD_OUTCOME: ${{ steps.dbt_build.outcome }}
+        run: python scripts/monitoring.py
+
+      - name: Set final workflow status
+        if: always()
+        run: |
+          if [ "${{ steps.dbt_build.outcome }}" != "success" ]; then
+            echo "dbt build failed"
+            exit 1
+          fi
